@@ -1,0 +1,1816 @@
+{
+ "industries": [
+  {
+   "id": "ps",
+   "title": "UK Public Sector",
+   "summary": "Border, revenue and local resilience: the duty gap at the border, hidden networks across agencies, freight risk scoring where the officer decides, need-to-know governance and flood-vulnerable communities. All data is synthetic.",
+   "business": [
+    "Border and revenue",
+    "Local government",
+    "Every agency"
+   ],
+   "accent": "#1D70B8",
+   "codePrefix": "PS-",
+   "tracks": {
+    "da": "Data Analyst",
+    "inv": "Investigator",
+    "fo": "Frontline Officer",
+    "ai": "AI Builder",
+    "gov": "Governance",
+    "dg": "Local Resilience"
+   },
+   "install": {
+    "demo": "generate/05_demo.sql",
+    "steps": [
+     {
+      "name": "Public sector: people, companies, consignments, links, cases, flood areas",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Public sector: officer intelligence notes written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Public sector: freight examination record PDFs",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Public sector: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Freight and companies",
+        "detail": "200,000 consignments, 400 companies, 8 ports",
+        "modules": [
+         "PS-C0",
+         "PS-DA1",
+         "PS-FO1"
+        ]
+       },
+       {
+        "name": "Agencies and links",
+        "detail": "case records, travel applications and the links between people, handsets, vehicles and addresses",
+        "modules": [
+         "PS-INV1",
+         "PS-GOV1"
+        ]
+       },
+       {
+        "name": "Notes and records",
+        "detail": "AI-written officer notes, examination record PDFs",
+        "modules": [
+         "PS-INV1",
+         "PS-FO1"
+        ]
+       },
+       {
+        "name": "Flood areas",
+        "detail": "1,200 neighbourhoods and monthly flood warnings",
+        "modules": [
+         "PS-DG1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "Search and AI SQL on text and documents",
+      "items": [
+       {
+        "name": "Intelligence search",
+        "detail": "find notes by meaning, not keyword",
+        "modules": [
+         "PS-INV1"
+        ]
+       },
+       {
+        "name": "Record extraction",
+        "detail": "weights and outcomes read from PDFs",
+        "modules": [
+         "PS-FO1"
+        ]
+       },
+       {
+        "name": "Network walk",
+        "detail": "everything within six hops of one van",
+        "modules": [
+         "PS-INV1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition, one ranked list",
+      "items": [
+       {
+        "name": "Semantic view",
+        "detail": "duty gap by port, commodity and importer",
+        "modules": [
+         "PS-DA1"
+        ]
+       },
+       {
+        "name": "Freight risk score",
+        "detail": "ranks unexamined loads for an officer",
+        "modules": [
+         "PS-FO1"
+        ]
+       },
+       {
+        "name": "Flood priority",
+        "detail": "risk times vulnerability, with planning gaps flagged",
+        "modules": [
+         "PS-DG1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for officers and analysts",
+      "items": [
+       {
+        "name": "Border and revenue assistant",
+        "detail": "duty-gap questions and single company profiles",
+        "modules": [
+         "PS-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Need to know by agency",
+     "icon": "ShieldCheck",
+     "detail": "each agency sees its own cases, names and dates of birth masked on sensitive records, AI recommends and the officer decides",
+     "modules": [
+      "PS-GOV1"
+     ]
+    },
+    "intro": "Invented ports, companies, travel applications, case records and flood neighbourhoods are generated in the account at install, then every persona works from one governed copy: analysts, investigators, frontline officers, AI builders, governance leads and local resilience planners.",
+    "points": [
+     {
+      "title": "One definition of the duty gap",
+      "body": "Declared against scanned weight, by port, commodity and importer, is defined once in a semantic view and reused by Analyst, agents and dashboards, so finance and the border agree on the number."
+     },
+     {
+      "title": "The picture is split across agencies",
+      "body": "HMRC, Border Force, Trading Standards and the police each hold a slice. Following handsets, vehicles and addresses across the shared links shows a network no single record reveals."
+     },
+     {
+      "title": "AI recommends, the officer decides",
+      "body": "A risk score ranks the loads worth a second look. The decision column stays empty until an officer fills it, and the score is never a finding of wrongdoing."
+     },
+     {
+      "title": "Notes and records are just more data",
+      "body": "Officer notes are searched by meaning and examination PDFs are read with AI SQL, next to the tables, not exported to another tool."
+     },
+     {
+      "title": "Need to know travels with the data",
+      "body": "Each agency sees its own cases and subject names are masked on sensitive records, through policies attached to the table so every tool built on it inherits them."
+     },
+     {
+      "title": "The same platform serves communities",
+      "body": "The Data for Good flood module ranks neighbourhoods by risk, vulnerability and missing plans, so a council can act on the places that need it first."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Analysts",
+      "detail": "the duty gap and where it comes from"
+     },
+     {
+      "name": "Investigators",
+      "detail": "networks behind a case"
+     },
+     {
+      "name": "Frontline officers",
+      "detail": "which loads to check"
+     },
+     {
+      "name": "Local resilience teams",
+      "detail": "communities to protect first"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Freight and companies",
+      "detail": "consignments, ports, importers",
+      "modules": [
+       "PS-C0",
+       "PS-DA1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Agencies and links",
+      "detail": "case records and who holds them",
+      "modules": [
+       "PS-INV1",
+       "PS-GOV1"
+      ]
+     },
+     {
+      "name": "Notes and records",
+      "detail": "officer notes and travel applications",
+      "modules": [
+       "PS-INV1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Flood areas",
+      "detail": "risk areas and neighbourhoods",
+      "modules": [
+       "PS-DG1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Border and revenue assistant",
+       "detail": "answers about companies and freight",
+       "modules": [
+        "PS-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "PS-C0",
+        "PS-FO1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Border and revenue semantic view",
+       "detail": "the duty gap defined once",
+       "modules": [
+        "PS-DA1"
+       ]
+      },
+      {
+       "name": "Cortex Search",
+       "detail": "officer notes",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Risk model",
+       "detail": "consignments worth a second look",
+       "modules": [
+        "PS-FO1"
+       ]
+      },
+      {
+       "name": "Flood priority",
+       "detail": "neighbourhoods ranked by need",
+       "modules": [
+        "PS-DG1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL, search and graph walks",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "PS-FO1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Border and revenue tables",
+       "detail": "freight, companies, applications, cases",
+       "modules": [
+        "PS-C0"
+       ]
+      },
+      {
+       "name": "Officer notes",
+       "detail": "text in the account",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "network entities and flood priority",
+       "modules": [
+        "PS-INV1",
+        "PS-DG1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Need to know by agency",
+      "detail": "each agency sees its own case records",
+      "modules": [
+       "PS-GOV1"
+      ]
+     },
+     {
+      "name": "Mask personal details",
+      "detail": "names and dates of birth by role",
+      "modules": [
+       "PS-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Other agencies",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Data Analyst": {
+     "blurb": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English.",
+     "modules": [
+      "PS-C0",
+      "PS-DA1"
+     ]
+    },
+    "Investigator": {
+     "blurb": "Search officer notes by meaning, then follow shared handsets and vehicles across agencies to the network behind a van sighting.",
+     "modules": [
+      "PS-C0",
+      "PS-INV1"
+     ]
+    },
+    "Frontline Officer": {
+     "blurb": "Rank the loads most worth examining, read examination records with AI, and keep the decision with the officer.",
+     "modules": [
+      "PS-C0",
+      "PS-FO1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a border and revenue assistant that answers duty-gap questions and profiles one company across agencies.",
+     "modules": [
+      "PS-C0",
+      "PS-DA1",
+      "PS-AI1"
+     ]
+    },
+    "Governance": {
+     "blurb": "Share case records across the taskforce while each agency sees only what it needs to know, and names are masked on sensitive cases.",
+     "modules": [
+      "PS-C0",
+      "PS-GOV1"
+     ]
+    },
+    "Local Resilience": {
+     "blurb": "Find the flood-prone, highly vulnerable neighbourhoods with no defences and no community plan, and brief the forum.",
+     "modules": [
+      "PS-C0",
+      "PS-DG1"
+     ]
+    }
+   },
+   "useCases": [
+    "ps-close-duty-gap",
+    "ps-border-revenue-answers",
+    "ps-hidden-network",
+    "ps-need-to-know",
+    "ps-flood-priority"
+   ],
+   "ui": {
+    "appTitle": "UK Public Sector Lab Companion",
+    "eyebrow": "Hands-on lab · UK Public Sector",
+    "welcome": {
+     "headline": "What if the border, the revenue and the community could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes several agencies months: one number for the duty gap, a network found across case records, a ranked list of loads to examine and flood communities put first.",
+      "Everything runs in your own Snowflake account on synthetic data, generated at install. Every person, company, port and neighbourhood is invented, and AI recommends while the officer decides."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "See the whole picture",
+      "text": "Bring freight, case records and shared handsets together to see what no single agency can."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI do the reading",
+      "text": "Officer notes are searched by meaning and examination PDFs are read with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a border and revenue assistant that answers duty questions and profiles a company."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Share on need to know",
+      "text": "Each agency sees its own cases and names are masked on sensitive records."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Data Analyst",
+       "modules": "PS-DA1",
+       "label": "What you'll do:",
+       "text": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English."
+      },
+      {
+       "name": "Investigator",
+       "modules": "PS-INV1",
+       "label": "What you'll do:",
+       "text": "Search officer notes by meaning, then follow shared handsets and vehicles across agencies to the network behind a van sighting."
+      },
+      {
+       "name": "Frontline Officer",
+       "modules": "PS-FO1",
+       "label": "What you'll do:",
+       "text": "Rank the loads most worth examining, read examination records with AI, and keep the decision with the officer."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "PS-DA1, PS-AI1",
+       "label": "What you'll do:",
+       "text": "Build a border and revenue assistant that answers duty-gap questions and profiles one company across agencies."
+      },
+      {
+       "name": "Governance",
+       "modules": "PS-GOV1",
+       "label": "What you'll do:",
+       "text": "Share case records across the taskforce while each agency sees only what it needs to know, and names are masked on sensitive cases."
+      },
+      {
+       "name": "Local Resilience",
+       "modules": "PS-DG1",
+       "label": "What you'll do:",
+       "text": "Find the flood-prone, highly vulnerable neighbourhoods with no defences and no community plan, and brief the forum."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with PS-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your agency",
+    "pathwayIntro": "Start with PS-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "public_sector",
+       "name": "Public Sector",
+       "business": "Every agency",
+       "schema": "AIHOL.PUBLIC_SECTOR",
+       "summary": "15 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "PS_PORTS",
+         "grain": "one row per port of entry",
+         "rows": 8
+        },
+        {
+         "name": "PS_PERSONS",
+         "grain": "one row per synthetic person",
+         "rows": 5000
+        },
+        {
+         "name": "PS_ORGANISATIONS",
+         "grain": "one row per invented company",
+         "rows": 400
+        },
+        {
+         "name": "PS_ADDRESSES",
+         "grain": "one row per invented address",
+         "rows": 2404
+        },
+        {
+         "name": "PS_PHONES",
+         "grain": "one row per handset reference",
+         "rows": 5005
+        },
+        {
+         "name": "PS_VEHICLES",
+         "grain": "one row per synthetic vehicle",
+         "rows": 1503
+        },
+        {
+         "name": "PS_ENTITY_LINKS",
+         "grain": "one row per link between two entities",
+         "rows": 12523
+        },
+        {
+         "name": "PS_NETWORK_KEY",
+         "grain": "answer key: entities in the planted networks",
+         "rows": 51
+        },
+        {
+         "name": "PS_CONSIGNMENTS",
+         "grain": "one row per freight consignment",
+         "rows": 200000
+        },
+        {
+         "name": "PS_TRAVEL_APPLICATIONS",
+         "grain": "one row per travel authorisation application",
+         "rows": 40000
+        },
+        {
+         "name": "PS_CASES",
+         "grain": "one row per agency case record",
+         "rows": 3630
+        },
+        {
+         "name": "PS_FLOOD_AREAS",
+         "grain": "one row per neighbourhood",
+         "rows": 1200
+        },
+        {
+         "name": "PS_FLOOD_WARNINGS",
+         "grain": "one row per neighbourhood per month",
+         "rows": 28800
+        },
+        {
+         "name": "PS_INTEL_NOTES",
+         "grain": "one row per officer note (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "PS_EXAMINATION_KEY",
+         "grain": "one examination record PDF per row",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "PS-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "UK Public Sector on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: the duty gap at the border, a hidden logistics network, flood communities put first and case records shared on a need-to-know basis.",
+    "leader": {
+     "headline": "See the finished border, revenue and resilience data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of the duty gap, the network behind the van, the communities no plan has reached and a governed case register. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One year of freight across the border",
+      "story": [
+       "Border agencies and the revenue body each quoted a different number for duty at risk.",
+       "One platform now holds 200,000 consignments, every port and every importer, with the duty gap defined once.",
+       "Every question, model and agent that comes next starts from the same figure."
+      ],
+      "sql": "SELECT TOTAL_CONSIGNMENTS, DUTY_DECLARED_GBP, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_CONSIGNMENTS",
+         "label": "Consignments, last 12 months",
+         "format": "number"
+        },
+        {
+         "column": "DUTY_DECLARED_GBP",
+         "label": "Duty declared",
+         "format": "gbp"
+        },
+        {
+         "column": "DUTY_GAP_GBP",
+         "label": "Estimated duty gap",
+         "format": "gbp"
+        },
+        {
+         "column": "NON_COMPLIANT_EXAMS",
+         "label": "Non-compliant examinations",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-C0",
+       "PS-DA1"
+      ],
+      "outcome": "The joint taskforce meeting starts from the same duty figure, not a debate about whose number to use."
+     },
+     {
+      "id": "duty-by-port",
+      "title": "Where the duty gap is largest",
+      "story": [
+       "Freight declared its weight at the port and nobody could compare the numbers across ports.",
+       "One definition of the duty gap, applied to all 8 ports at once, puts two ports far ahead of the others."
+      ],
+      "sql": "SELECT PORT_NAME, DUTY_GAP_GBP FROM AIHOL_DEMO.PS.DEMO_DUTY_BY_PORT ORDER BY DUTY_GAP_GBP DESC",
+      "view": {
+       "type": "bar",
+       "x": "PORT_NAME",
+       "y": "DUTY_GAP_GBP",
+       "label": "Estimated duty gap by port of entry",
+       "format": "gbp"
+      },
+      "took": [
+       "PS-DA1"
+      ],
+      "outcome": "Resources for examination and seizure go to the two ports where duty at risk is greatest."
+     },
+     {
+      "id": "tobacco-trend",
+      "title": "Tobacco at the hotspot ports, month by month",
+      "story": [
+       "Tobacco loads were clearing two ports at a rate the system never compared month by month.",
+       "A year of data, side by side, shows the concentration is consistent: not seasonal, not chance.",
+       "That pattern points to deliberate routing and gives the officer a reason to look."
+      ],
+      "sql": "SELECT MONTH, PORT_GROUP, CONSIGNMENTS FROM AIHOL_DEMO.PS.DEMO_TOBACCO_MONTHLY ORDER BY MONTH, PORT_GROUP",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "CONSIGNMENTS",
+       "series": "PORT_GROUP",
+       "label": "Monthly tobacco consignments by port group",
+       "format": "number"
+      },
+      "took": [
+       "PS-C0",
+       "PS-DA1"
+      ],
+      "outcome": "The pattern of consistent over-concentration at two ports turns a hunch into an evidenced lead."
+     },
+     {
+      "id": "high-risk-importers",
+      "title": "The importers that drive the gap",
+      "story": [
+       "Duty risk was spread across 200 importers with no way to rank who mattered most.",
+       "Eight young tobacco importers account for most of the gap at the two hotspot ports.",
+       "The lab's risk model scores their November loads without naming them first."
+      ],
+      "sql": "SELECT IMPORTER_NAME, CONSIGNMENTS, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_TOP_IMPORTERS",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "IMPORTER_NAME",
+         "label": "Importer",
+         "format": "text"
+        },
+        {
+         "column": "CONSIGNMENTS",
+         "label": "Consignments",
+         "format": "number"
+        },
+        {
+         "column": "DUTY_GAP_GBP",
+         "label": "Duty gap",
+         "format": "gbp"
+        },
+        {
+         "column": "NON_COMPLIANT_EXAMS",
+         "label": "Non-compliant exams",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-DA1",
+       "PS-FO1"
+      ],
+      "outcome": "The eight importers driving most of the gap are on one list, with their examination history alongside."
+     },
+     {
+      "id": "network-web",
+      "title": "One van, four agencies",
+      "story": [
+       "A white panel van kept appearing near the coast at night. No single agency held the full picture.",
+       "Following shared handsets, vehicles and case records across four agencies builds the network in minutes."
+      ],
+      "sql": "SELECT AGENCY, CASES FROM AIHOL_DEMO.PS.DEMO_NETWORK ORDER BY CASES DESC",
+      "view": {
+       "type": "bar",
+       "x": "AGENCY",
+       "y": "CASES",
+       "label": "Agency cases linked to the logistics network",
+       "format": "number"
+      },
+      "took": [
+       "PS-INV1"
+      ],
+      "outcome": "Cases spread across four agencies, joined by one vehicle: a lead for an officer to assess, not a finding."
+     },
+     {
+      "id": "flood-gaps",
+      "title": "The communities no plan has reached",
+      "story": [
+       "Risk scores alone miss the picture: wealthy riverside streets rank above deprived inland ones.",
+       "Combining high flood risk, no defences, vulnerability and no community plan reveals 106 neighbourhoods where action is overdue.",
+       "Two councils carry most of the gap. The resilience forum goes in knowing exactly where to act first."
+      ],
+      "sql": "SELECT LOCAL_AUTHORITY, PLANNING_GAPS FROM AIHOL_DEMO.PS.DEMO_FLOOD_GAPS ORDER BY PLANNING_GAPS DESC",
+      "view": {
+       "type": "bar",
+       "x": "LOCAL_AUTHORITY",
+       "y": "PLANNING_GAPS",
+       "label": "Neighbourhoods with no community flood plan, high risk and high vulnerability",
+       "format": "number"
+      },
+      "took": [
+       "PS-DG1"
+      ],
+      "outcome": "The resilience forum acts on communities that need it most, not the ones that are easiest to find."
+     },
+     {
+      "id": "need-to-know",
+      "title": "One case register, shared on a need-to-know basis",
+      "story": [
+       "Four agencies each held their own case records. A joint taskforce could not see who else had a case on the same person or company.",
+       "Now one governed register holds the records. Each agency sees only its own cases, and sensitive names are masked until a need is declared."
+      ],
+      "sql": "SELECT TOTAL_CASES, AGENCIES, SENSITIVE_CASES, OPEN_CASES FROM AIHOL_DEMO.PS.DEMO_CASE_REGISTER",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_CASES",
+         "label": "Case records on one platform",
+         "format": "number"
+        },
+        {
+         "column": "AGENCIES",
+         "label": "Agencies sharing the register",
+         "format": "number"
+        },
+        {
+         "column": "SENSITIVE_CASES",
+         "label": "Records classed Official-Sensitive",
+         "format": "number"
+        },
+        {
+         "column": "OPEN_CASES",
+         "label": "Open cases",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-GOV1"
+      ],
+      "outcome": "Adding an agency to the shared view is one row in an access table. The governance travels with the data."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "PS-C0",
+   "title": "Tour the border, revenue and resilience data",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The public sector data is generated in this account at install (`AIHOL.PUBLIC_SECTOR`)",
+   "optional": "",
+   "question": "What do a joint border and revenue taskforce and a local resilience forum each know, and why does no single agency see the whole picture?",
+   "build": [
+    "A one-page picture of the data: freight, companies, travel applications, case records, officer notes and flood areas",
+    "Case records by agency, to show who holds what"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the taskforce holds",
+     "body": "**Tip:** companies, people, handsets, vehicles and addresses all join through `PS_ENTITY_LINKS`. Consignments join to companies on `IMPORTER_ORG_ID` and to ports on `PORT_ID`.",
+     "where": "",
+     "prompt": "Describe the public sector data in AIHOL.PUBLIC_SECTOR: PS_PERSONS, PS_ORGANISATIONS, PS_PORTS, PS_CONSIGNMENTS, PS_TRAVEL_APPLICATIONS, PS_ENTITY_LINKS, PS_CASES, PS_INTEL_NOTES, PS_FLOOD_AREAS and PS_FLOOD_WARNINGS, plus the examination record PDFs on stage @AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS. Give row counts, the key columns and how the tables join. Don't ask which database to use.",
+     "sql": "",
+     "expect": "5,000 people, 400 companies, 8 ports, 200,000 consignments, 40,000 travel applications, 12,523 entity links, 3,630 case records, 400 officer notes, 1,200 flood neighbourhoods with 28,800 monthly warning rows, and 100 examination record PDFs",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See who holds which case records",
+     "body": "**Important:** each agency holds a slice of the same story. The later modules show what the whole picture looks like, and how to share it only with those who need to know.",
+     "where": "",
+     "prompt": "Using AIHOL.PUBLIC_SECTOR.PS_CASES, show for each AGENCY the number of cases, how many are on people and how many on companies (SUBJECT_TYPE), and how many are still open. Sort by cases.",
+     "sql": "",
+     "expect": "four agencies with between about 870 and 930 cases each, none holding more than a quarter of the whole",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "ps",
+   "sqlPath": "industries/ps/core/C0_tour.sql",
+   "sql": "-- PS-C0 answer key: the public sector data estate in one look (all synthetic)\nSELECT 'PS_PERSONS' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.PUBLIC_SECTOR.PS_PERSONS\nUNION ALL SELECT 'PS_ORGANISATIONS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS\nUNION ALL SELECT 'PS_PORTS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_PORTS\nUNION ALL SELECT 'PS_CONSIGNMENTS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS\nUNION ALL SELECT 'PS_TRAVEL_APPLICATIONS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_TRAVEL_APPLICATIONS\nUNION ALL SELECT 'PS_ENTITY_LINKS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS\nUNION ALL SELECT 'PS_CASES', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_CASES\nUNION ALL SELECT 'PS_INTEL_NOTES', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_INTEL_NOTES\nUNION ALL SELECT 'PS_FLOOD_AREAS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_FLOOD_AREAS\nUNION ALL SELECT 'PS_FLOOD_WARNINGS', COUNT(*) FROM AIHOL.PUBLIC_SECTOR.PS_FLOOD_WARNINGS;\n\n-- who holds what: case records by agency, and what each agency's records are about\nSELECT AGENCY, COUNT(*) AS CASES, COUNT_IF(SUBJECT_TYPE = 'Person') AS ON_PEOPLE, COUNT_IF(SUBJECT_TYPE = 'Organisation') AS ON_COMPANIES,\n       COUNT_IF(STATUS = 'Open') AS OPEN_CASES\n  FROM AIHOL.PUBLIC_SECTOR.PS_CASES GROUP BY 1 ORDER BY 2 DESC;\n"
+  },
+  {
+   "code": "PS-DA1",
+   "title": "Put one number on the duty gap",
+   "persona": "Data Analyst",
+   "minutes": 25,
+   "prerequisites": "PS-C0",
+   "optional": "",
+   "question": "How much duty is at risk because loads weigh more at the scanner than on the declaration, and at which ports and importers? Border Force and the revenue body each quote a different figure today. One definition, reused by every tool, means they argue about action instead of arithmetic.",
+   "build": [
+    "Semantic view `ANALYTICS.PS_BORDER_REVENUE_SV`: consignments, ports and importers with the duty gap, declared duty and weight gap defined once",
+    "The duty gap by port, by commodity and by importer, asked in plain English"
+   ],
+   "steps": [
+    {
+     "title": "Define the duty gap once",
+     "body": "",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV over AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS (primary key CONSIGNMENT_ID), PS_PORTS (PORT_ID) and PS_ORGANISATIONS (ORG_ID), joined on PORT_ID and IMPORTER_ORG_ID. Name the logical tables consignments, ports and importers. Dimensions: ports.port_name, ports.port_mode (MODE), ports.port_region (REGION), consignments.commodity, consignments.origin_region, consignments.arrival_month (DATE_TRUNC month of ARRIVED_ON), importers.importer_name (ORG_NAME) and importers.importer_id (ORG_ID). Fact consignments.excess_duty_gbp: for scanned loads where SCANNED_WEIGHT_KG is above DECLARED_WEIGHT_KG, (SCANNED_WEIGHT_KG - DECLARED_WEIGHT_KG) * DUTY_RATE_PER_KG, otherwise 0. Metrics: consignments.consignment_count, consignments.scanned_consignments, consignments.declared_duty_gbp (sum of DUTY_DECLARED_GBP), consignments.duty_gap_gbp (sum of excess_duty_gbp, synonyms duty gap, missing duty, revenue at risk) and consignments.weight_gap_pct (scanned minus declared weight as a percentage of declared, scanned loads only). Don't ask which tables to use.",
+     "sql": "",
+     "expect": "the semantic view created",
+     "checkId": "ps_da1_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask where the gap is",
+     "body": "",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV, show the duty gap and the number of scanned consignments by port name, highest duty gap first.",
+     "sql": "",
+     "expect": "Calderford Ferry Terminal at about £25.5m and Fallowmouth Harbour at about £22.0m, far ahead of the other six ports (£2.5m to £4.0m)",
+     "checkId": "ps_da1_semantic_query",
+     "pasteInto": ""
+    },
+    {
+     "title": "Narrow it to tobacco",
+     "body": "",
+     "where": "",
+     "prompt": "Using the same semantic view, for Tobacco products only, show the weight gap percentage and duty gap by port name, largest weight gap first.",
+     "sql": "",
+     "expect": "Calderford about 14.8% and Fallowmouth about 12.8% heavier than declared, against about 1% to 2% at every other port",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find who drives it at Calderford",
+     "body": "**Important:** the duty gap is an indicator from scanned weight and illustrative duty rates. It points to where an officer should look, it is not a finding against any importer. The planted pattern is a group of young importers under-declaring tobacco at two ports. PS-FO1 ranks individual loads and PS-INV1 follows the network.",
+     "where": "",
+     "prompt": "Using the same semantic view, for Calderford Ferry Terminal, show the duty gap and consignment count by importer name, top 10 by duty gap.",
+     "sql": "",
+     "expect": "eight importers carry between £1.4m and £3.9m each (Greystone Trading Ltd highest at about £3.9m), then the gap drops to about £135k",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "Data Analyst",
+   "sqlPath": "industries/ps/modules/ps-da1_duty_gap/ps-da1.sql",
+   "sql": "-- PS-DA1 answer key: one definition of the duty gap, by port, commodity and importer\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV\n  TABLES (\n    consignments AS AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS PRIMARY KEY (CONSIGNMENT_ID) WITH SYNONYMS = ('loads', 'freight', 'imports') COMMENT = 'One row per freight consignment (synthetic)',\n    ports AS AIHOL.PUBLIC_SECTOR.PS_PORTS PRIMARY KEY (PORT_ID) WITH SYNONYMS = ('ports of entry', 'border points') COMMENT = 'One row per port of entry',\n    importers AS AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS PRIMARY KEY (ORG_ID) WITH SYNONYMS = ('companies', 'traders') COMMENT = 'One row per company'\n  )\n  RELATIONSHIPS (\n    consignment_port AS consignments (PORT_ID) REFERENCES ports,\n    consignment_importer AS consignments (IMPORTER_ORG_ID) REFERENCES importers\n  )\n  FACTS (\n    consignments.declared_weight_kg AS DECLARED_WEIGHT_KG,\n    consignments.scanned_weight_kg AS SCANNED_WEIGHT_KG,\n    consignments.excess_duty_gbp AS IFF(WAS_SCANNED AND SCANNED_WEIGHT_KG > DECLARED_WEIGHT_KG, (SCANNED_WEIGHT_KG - DECLARED_WEIGHT_KG) * DUTY_RATE_PER_KG, 0)\n      COMMENT = 'Duty on the weight the scanner saw above the declaration (illustrative rates)'\n  )\n  DIMENSIONS (\n    ports.port_name AS PORT_NAME, ports.port_mode AS MODE, ports.port_region AS REGION,\n    consignments.commodity AS COMMODITY, consignments.origin_region AS ORIGIN_REGION,\n    consignments.arrival_month AS DATE_TRUNC('month', ARRIVED_ON),\n    importers.importer_name AS ORG_NAME, importers.importer_id AS ORG_ID\n  )\n  METRICS (\n    consignments.consignment_count AS COUNT(CONSIGNMENT_ID),\n    consignments.scanned_consignments AS SUM(IFF(WAS_SCANNED, 1, 0)),\n    consignments.declared_duty_gbp AS SUM(DUTY_DECLARED_GBP) WITH SYNONYMS = ('duty declared'),\n    consignments.duty_gap_gbp AS SUM(consignments.excess_duty_gbp) WITH SYNONYMS = ('duty gap', 'missing duty', 'revenue at risk'),\n    consignments.weight_gap_pct AS 100 * SUM(IFF(WAS_SCANNED, SCANNED_WEIGHT_KG - DECLARED_WEIGHT_KG, 0)) / NULLIF(SUM(IFF(WAS_SCANNED, DECLARED_WEIGHT_KG, 0)), 0)\n      WITH SYNONYMS = ('declared against scanned', 'under-declaration') COMMENT = 'Scanned weight above declared, as a percentage of declared, scanned loads only'\n  )\n  COMMENT = 'Border revenue: one definition of the duty gap, declared against scanned weight (PS-DA1). Synthetic data.';\n\n-- the duty gap by port, highest first\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV\n    DIMENSIONS ports.port_name METRICS consignments.duty_gap_gbp, consignments.scanned_consignments)\n ORDER BY DUTY_GAP_GBP DESC;\n\n-- tobacco only: declared against scanned weight by port\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV\n    DIMENSIONS ports.port_name METRICS consignments.weight_gap_pct, consignments.duty_gap_gbp\n    WHERE consignments.commodity = 'Tobacco products')\n ORDER BY WEIGHT_GAP_PCT DESC;\n\n-- who drives the gap at Calderford\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV\n    DIMENSIONS importers.importer_name METRICS consignments.duty_gap_gbp, consignments.consignment_count\n    WHERE ports.port_name = 'Calderford Ferry Terminal')\n ORDER BY DUTY_GAP_GBP DESC LIMIT 10;\n"
+  },
+  {
+   "code": "PS-INV1",
+   "title": "Find the network behind the van",
+   "persona": "Investigator",
+   "minutes": 35,
+   "prerequisites": "PS-C0",
+   "optional": "",
+   "question": "A white panel van keeps turning up near the coast at night. Who and what is connected to it, across agencies that each hold only a piece? No single agency sees the whole network. Officer notes, shared handsets, vehicles and addresses together do.",
+   "build": [
+    "Cortex Search service `ANALYTICS.PS_INTEL_SEARCH` over 400 officer notes",
+    "Table `ANALYTICS.PS_NETWORK_ENTITIES`: everything within six hops of the van, ignoring home addresses",
+    "A check of the travel applications and agency cases that touch the network"
+   ],
+   "steps": [
+    {
+     "title": "Search the notes by meaning",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Search service AIHOL.ANALYTICS.PS_INTEL_SEARCH on the NOTE_TEXT column of AIHOL.PUBLIC_SECTOR.PS_INTEL_NOTES, with AGENCY as an attribute, returning NOTE_ID, AGENCY, NOTE_DATE and NOTE_TEXT, warehouse AIHOL_WH, target lag 1 day. Then search it for \"van seen near the coast at night towing a trailer\" and show the top 5 notes.",
+     "sql": "",
+     "expect": "five police notes about white panel van SYN 0827 at coastal car parks, a lay-by or the Wharf End slipway, seen before dawn or late at night",
+     "checkId": "ps_inv1_search",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find the handsets and vehicles that connect people",
+     "body": "**Tip:** the companies sharing a handset belong to a second group, and the vehicle shared by three people is a family van. Sharing alone is not proof. The next step separates what is connected to the van from what is merely shared.",
+     "where": "",
+     "prompt": "From AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS, list every handset or vehicle (TO_TYPE Phone or Vehicle) used by three or more different people or companies: TO_TYPE, TO_ID, the number of distinct users and who they are. Most used first.",
+     "sql": "",
+     "expect": "three handsets each shared by five people, the van in the notes (VH00827) used by four, and a handset shared by five companies. Two more rows follow: a handset shared by three companies and a vehicle shared by three people",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Follow the links six hops out",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.PS_NETWORK_ENTITIES (ENTITY_TYPE, ENTITY_ID, HOPS) with a recursive query that starts at the vehicle with REGISTRATION 'SYN 0827' in AIHOL.PUBLIC_SECTOR.PS_VEHICLES and follows PS_ENTITY_LINKS in both directions up to 6 hops, ignoring links of type 'Lives at' (households are not networks). Keep the lowest hop count per entity. Then count entities by type.",
+     "sql": "",
+     "expect": "1 address, 4 companies, 12 people, 15 handsets and 7 vehicles",
+     "checkId": "ps_inv1_network",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the other agencies hold",
+     "body": "",
+     "where": "",
+     "prompt": "Join AIHOL.PUBLIC_SECTOR.PS_CASES to AIHOL.ANALYTICS.PS_NETWORK_ENTITIES on SUBJECT_ID = ENTITY_ID. Show each agency with its number of cases and the case types.",
+     "sql": "",
+     "expect": "Border Force with 4 cases (freight examination, passenger referral), HMRC 2 (including a money service business visit), Trading Standards 2 and Police 2 (vehicle stop)",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check the travel applications",
+     "body": "**Important:** this is a lead for an officer, assessed from links and notes. It is not evidence that anyone has committed an offence. Agencies would share what they hold only under their own legal gateway, which PS-GOV1 models.",
+     "where": "",
+     "prompt": "Using AIHOL.PUBLIC_SECTOR.PS_TRAVEL_APPLICATIONS joined to PS_ADDRESSES on UK_STAY_ADDRESS_ID, find applications whose UK_CONTACT_PHONE_ID is a handset used by three or more people in PS_ENTITY_LINKS and that belongs to the network in AIHOL.ANALYTICS.PS_NETWORK_ENTITIES. Show the handset, the stay address, applications, distinct travellers and the decisions.",
+     "sql": "",
+     "expect": "one handset and one address on 40 applications from 40 different travellers, every one Granted",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "Investigator",
+   "sqlPath": "industries/ps/modules/ps-inv1_hidden_network/ps-inv1.sql",
+   "sql": "-- PS-INV1 answer key: search the notes, follow the links, find the network behind the van\nCREATE OR REPLACE CORTEX SEARCH SERVICE AIHOL.ANALYTICS.PS_INTEL_SEARCH\n  ON NOTE_TEXT\n  ATTRIBUTES AGENCY\n  WAREHOUSE = AIHOL_WH\n  TARGET_LAG = '1 day'\n  AS SELECT NOTE_ID, AGENCY, NOTE_DATE, NOTE_TEXT FROM AIHOL.PUBLIC_SECTOR.PS_INTEL_NOTES;\n\nSELECT PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW('AIHOL.ANALYTICS.PS_INTEL_SEARCH',\n    '{\"query\": \"van seen near the coast at night towing a trailer\", \"columns\": [\"NOTE_ID\", \"AGENCY\", \"NOTE_TEXT\"], \"limit\": 5}')):results AS RESULTS;\n\n-- handsets and vehicles shared by three or more people or companies\nSELECT TO_TYPE, TO_ID, COUNT(DISTINCT FROM_ID) AS USERS, LISTAGG(DISTINCT FROM_ID, ', ') AS USED_BY\n  FROM AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS\n WHERE TO_TYPE IN ('Phone', 'Vehicle')\n GROUP BY 1, 2 HAVING COUNT(DISTINCT FROM_ID) >= 3\n ORDER BY USERS DESC;\n\n-- everything within 6 hops of van SYN 0827, ignoring home addresses (households are not networks)\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.PS_NETWORK_ENTITIES AS\nWITH RECURSIVE edges AS (\n    SELECT FROM_TYPE AS A_TYPE, FROM_ID AS A_ID, TO_TYPE AS B_TYPE, TO_ID AS B_ID FROM AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS WHERE LINK_TYPE <> 'Lives at'\n    UNION ALL\n    SELECT TO_TYPE, TO_ID, FROM_TYPE, FROM_ID FROM AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS WHERE LINK_TYPE <> 'Lives at'\n),\nwalk (ENTITY_TYPE, ENTITY_ID, HOPS) AS (\n    SELECT 'Vehicle', VEHICLE_ID, 0 FROM AIHOL.PUBLIC_SECTOR.PS_VEHICLES WHERE REGISTRATION = 'SYN 0827'\n    UNION ALL\n    SELECT e.B_TYPE, e.B_ID, w.HOPS + 1 FROM walk w JOIN edges e ON e.A_TYPE = w.ENTITY_TYPE AND e.A_ID = w.ENTITY_ID WHERE w.HOPS < 6\n)\nSELECT ENTITY_TYPE, ENTITY_ID, MIN(HOPS) AS HOPS FROM walk GROUP BY 1, 2;\n\nSELECT ENTITY_TYPE, COUNT(*) AS ENTITIES FROM AIHOL.ANALYTICS.PS_NETWORK_ENTITIES GROUP BY 1 ORDER BY 1;\n\n-- travel applications that give one of the network's shared handsets (used by 3 or more people) as the UK contact\nSELECT t.UK_CONTACT_PHONE_ID, a.ADDRESS_LABEL AS UK_STAY_ADDRESS, COUNT(*) AS APPLICATIONS, COUNT(DISTINCT t.PERSON_ID) AS TRAVELLERS,\n       LISTAGG(DISTINCT t.DECISION, ', ') AS DECISIONS\n  FROM AIHOL.PUBLIC_SECTOR.PS_TRAVEL_APPLICATIONS t\n  JOIN AIHOL.PUBLIC_SECTOR.PS_ADDRESSES a ON a.ADDRESS_ID = t.UK_STAY_ADDRESS_ID\n WHERE t.UK_CONTACT_PHONE_ID IN (SELECT l.TO_ID FROM AIHOL.PUBLIC_SECTOR.PS_ENTITY_LINKS l\n                                   JOIN AIHOL.ANALYTICS.PS_NETWORK_ENTITIES n ON n.ENTITY_ID = l.TO_ID AND n.ENTITY_TYPE = 'Phone'\n                                  GROUP BY l.TO_ID HAVING COUNT(DISTINCT l.FROM_ID) >= 3)\n GROUP BY 1, 2;\n\n-- which agencies hold a piece of it\nSELECT c.AGENCY, COUNT(*) AS CASES, LISTAGG(DISTINCT c.CASE_TYPE, ', ') AS CASE_TYPES\n  FROM AIHOL.PUBLIC_SECTOR.PS_CASES c JOIN AIHOL.ANALYTICS.PS_NETWORK_ENTITIES n ON n.ENTITY_ID = c.SUBJECT_ID\n GROUP BY 1 ORDER BY 2 DESC;\n\n-- against the answer key\nSELECT k.NETWORK, COUNT(*) AS FOUND FROM AIHOL.ANALYTICS.PS_NETWORK_ENTITIES n JOIN AIHOL.PUBLIC_SECTOR.PS_NETWORK_KEY k USING (ENTITY_ID) GROUP BY 1;\n"
+  },
+  {
+   "code": "PS-FO1",
+   "title": "Rank the loads worth a second look",
+   "persona": "Frontline Officer",
+   "minutes": 40,
+   "prerequisites": "PS-C0",
+   "optional": "",
+   "question": "With 15,000 unexamined loads a month and officers for a few hundred examinations, which loads should an officer look at first, and what do the paper records say? The score ranks. The officer decides. The decision column stays empty until a person fills it.",
+   "build": [
+    "Table `ML.PS_CONSIGNMENT_FEATURES`: one row per consignment with importer age, value per kilo and weight gap",
+    "Classification model `ML.PS_RISK_MODEL`, trained on past examinations only",
+    "Table `ML.PS_CONSIGNMENT_RISK`: a risk score for November's unexamined loads, with an empty `OFFICER_DECISION`",
+    "Table `ANALYTICS.PS_EXAMINATION_FIELDS`: weights and outcomes read from 100 examination record PDFs"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.PS_CONSIGNMENT_FEATURES from AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS joined to PS_ORGANISATIONS on IMPORTER_ORG_ID. Columns: CONSIGNMENT_ID, ARRIVED_ON, PORT_ID, COMMODITY, ORIGIN_REGION, DECLARED_WEIGHT_KG, VALUE_PER_KG (declared value divided by declared weight, 2 decimals), IMPORTER_AGE_DAYS (days from the importer's INCORPORATED_ON to ARRIVED_ON), WAS_SCANNED, WEIGHT_GAP_PCT (scanned minus declared weight as a percentage of declared, 1 decimal, NULL when not scanned), WAS_EXAMINED and FOUND_NON_COMPLIANT. Then count the examined consignments before 1 November 2026, how many were non-compliant, and the unexamined ones from 1 November 2026.",
+     "sql": "",
+     "expect": "10,182 examined before November, 1,005 of them non-compliant, and 15,243 unexamined loads to score",
+     "checkId": "ps_fo1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train on past examinations",
+     "body": "**Tip:** the model learns that very young importers declaring a very low value per kilo are the ones that turn out non-compliant. It does not know any company's name.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.PS_RISK_MODEL on AIHOL.ML.PS_CONSIGNMENT_FEATURES, only rows where WAS_EXAMINED is true and ARRIVED_ON is before 2026-11-01, with target FOUND_NON_COMPLIANT, using PORT_ID, COMMODITY, ORIGIN_REGION, DECLARED_WEIGHT_KG, VALUE_PER_KG, IMPORTER_AGE_DAYS, WAS_SCANNED and WEIGHT_GAP_PCT. Show its evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "trained in about a minute, with precision about 0.68 and recall about 0.59 for non-compliant loads. IMPORTER_AGE_DAYS, VALUE_PER_KG and DECLARED_WEIGHT_KG rank highest, then WEIGHT_GAP_PCT",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score November and leave the decision to the officer",
+     "body": "",
+     "where": "",
+     "prompt": "Create AIHOL.ML.PS_CONSIGNMENT_RISK for the unexamined loads from 2026-11-01 in PS_CONSIGNMENT_FEATURES: CONSIGNMENT_ID, ARRIVED_ON, PORT_ID, IMPORTER_ORG_ID (from PS_CONSIGNMENTS), COMMODITY, WAS_SCANNED, WEIGHT_GAP_PCT, RISK_SCORE (the probability of TRUE from AIHOL.ML.PS_RISK_MODEL, 3 decimals) and OFFICER_DECISION as an empty VARCHAR column. Then show the 20 highest scores.",
+     "sql": "",
+     "expect": "15,243 loads scored. The top 20 sit at about 0.84 or above",
+     "checkId": "ps_fo1_scored",
+     "pasteInto": ""
+    },
+    {
+     "title": "See who is at the top",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.ML.PS_CONSIGNMENT_RISK, take the 50 loads with the highest RISK_SCORE and show how many belong to importers listed in AIHOL.PUBLIC_SECTOR.PS_NETWORK_KEY, then show the average score for importers in that key against everyone else.",
+     "sql": "",
+     "expect": "all 50 of the top 50 come from the planted importers (lowest score in the top 50 is 0.843), which average about 0.78 across 141 loads, against about 0.03 for the other 15,102 loads",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Read the examination records",
+     "body": "**Important:** a high score is a reason to look, not a finding. Record why an officer examines or releases a load in `OFFICER_DECISION`, so the model can be reviewed for bias and drift.",
+     "where": "",
+     "prompt": "Create AIHOL.ANALYTICS.PS_EXAMINATION_FIELDS with one row per PDF on stage @AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS (use DIRECTORY): FILE_NAME and FIELDS from AI_EXTRACT with TO_FILE, pulling the consignment reference, the declared weight in kg as a number, the weight found at examination in kg as a number and the examination outcome. Then compare the found weight to EXAMINED_WEIGHT_KG in PS_CONSIGNMENTS using AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_KEY.",
+     "sql": "",
+     "expect": "100 records read, and all 100 found weights match the examination data",
+     "checkId": "ps_fo1_records",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "Frontline Officer",
+   "sqlPath": "industries/ps/modules/ps-fo1_freight_risk/ps-fo1.sql",
+   "sql": "-- PS-FO1 answer key: learn from past examinations, score November's loads, the officer decides\nCREATE OR REPLACE TABLE AIHOL.ML.PS_CONSIGNMENT_FEATURES AS\nSELECT c.CONSIGNMENT_ID, c.ARRIVED_ON, c.PORT_ID, c.COMMODITY, c.ORIGIN_REGION, c.DECLARED_WEIGHT_KG,\n       ROUND(c.DECLARED_VALUE_GBP / c.DECLARED_WEIGHT_KG, 2) AS VALUE_PER_KG,\n       DATEDIFF(day, o.INCORPORATED_ON, c.ARRIVED_ON) AS IMPORTER_AGE_DAYS,\n       c.WAS_SCANNED,\n       IFF(c.WAS_SCANNED, ROUND(100 * (c.SCANNED_WEIGHT_KG - c.DECLARED_WEIGHT_KG) / c.DECLARED_WEIGHT_KG, 1), NULL) AS WEIGHT_GAP_PCT,\n       c.WAS_EXAMINED, c.FOUND_NON_COMPLIANT\n  FROM AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS c\n  JOIN AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS o ON o.ORG_ID = c.IMPORTER_ORG_ID;\n\nSELECT COUNT_IF(WAS_EXAMINED AND ARRIVED_ON < '2026-11-01') AS TRAINING_ROWS,\n       COUNT_IF(WAS_EXAMINED AND ARRIVED_ON < '2026-11-01' AND FOUND_NON_COMPLIANT) AS NON_COMPLIANT,\n       COUNT_IF(ARRIVED_ON >= '2026-11-01' AND NOT WAS_EXAMINED) AS TO_SCORE\n  FROM AIHOL.ML.PS_CONSIGNMENT_FEATURES;\n\n-- train on past examinations only (before November 2026)\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.PS_RISK_MODEL(\n    INPUT_DATA => SYSTEM$QUERY_REFERENCE('SELECT PORT_ID, COMMODITY, ORIGIN_REGION, DECLARED_WEIGHT_KG, VALUE_PER_KG, IMPORTER_AGE_DAYS, WAS_SCANNED, WEIGHT_GAP_PCT, FOUND_NON_COMPLIANT FROM AIHOL.ML.PS_CONSIGNMENT_FEATURES WHERE WAS_EXAMINED AND ARRIVED_ON < ''2026-11-01'''),\n    TARGET_COLNAME => 'FOUND_NON_COMPLIANT');\n\nCALL AIHOL.ML.PS_RISK_MODEL!SHOW_EVALUATION_METRICS();\nCALL AIHOL.ML.PS_RISK_MODEL!SHOW_FEATURE_IMPORTANCE();\n\n-- November's unexamined loads, scored; the decision column stays empty until an officer fills it\nCREATE OR REPLACE TABLE AIHOL.ML.PS_CONSIGNMENT_RISK AS\nSELECT f.CONSIGNMENT_ID, f.ARRIVED_ON, f.PORT_ID, c.IMPORTER_ORG_ID, f.COMMODITY, f.WAS_SCANNED, f.WEIGHT_GAP_PCT,\n       ROUND(AIHOL.ML.PS_RISK_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(\n           'PORT_ID', f.PORT_ID, 'COMMODITY', f.COMMODITY, 'ORIGIN_REGION', f.ORIGIN_REGION, 'DECLARED_WEIGHT_KG', f.DECLARED_WEIGHT_KG,\n           'VALUE_PER_KG', f.VALUE_PER_KG, 'IMPORTER_AGE_DAYS', f.IMPORTER_AGE_DAYS, 'WAS_SCANNED', f.WAS_SCANNED,\n           'WEIGHT_GAP_PCT', f.WEIGHT_GAP_PCT)):probability:\"True\"::FLOAT, 3) AS RISK_SCORE,\n       CAST(NULL AS VARCHAR) AS OFFICER_DECISION\n  FROM AIHOL.ML.PS_CONSIGNMENT_FEATURES f\n  JOIN AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS c USING (CONSIGNMENT_ID)\n WHERE f.ARRIVED_ON >= '2026-11-01' AND NOT f.WAS_EXAMINED;\n\n-- the 50 loads an officer should look at first, and how many come from the planted importers (answer key)\nSELECT COUNT(*) AS TOP_50, COUNT(k.ENTITY_ID) AS PLANTED_IMPORTER, MIN(r.RISK_SCORE) AS LOWEST_SCORE\n  FROM (SELECT * FROM AIHOL.ML.PS_CONSIGNMENT_RISK ORDER BY RISK_SCORE DESC LIMIT 50) r\n  LEFT JOIN AIHOL.PUBLIC_SECTOR.PS_NETWORK_KEY k ON k.ENTITY_ID = r.IMPORTER_ORG_ID;\nSELECT IFF(k.ENTITY_ID IS NULL, 'Other importers', 'Planted importers') AS IMPORTERS, COUNT(*) AS LOADS, ROUND(AVG(r.RISK_SCORE), 3) AS AVG_SCORE\n  FROM AIHOL.ML.PS_CONSIGNMENT_RISK r\n  LEFT JOIN AIHOL.PUBLIC_SECTOR.PS_NETWORK_KEY k ON k.ENTITY_ID = r.IMPORTER_ORG_ID\n GROUP BY 1;\n\n-- the examination records, read with AI (documents)\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.PS_EXAMINATION_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS', RELATIVE_PATH),\n                  {'consignment': 'consignment reference', 'declared_kg': 'declared weight in kg, number only',\n                   'found_kg': 'weight found at examination in kg, number only', 'outcome': 'examination outcome'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS);\n\nSELECT COUNT(*) AS RECORDS,\n       COUNT_IF(TRY_TO_NUMBER(f.FIELDS:response:found_kg::VARCHAR) = c.EXAMINED_WEIGHT_KG) AS WEIGHT_MATCHES,\n       COUNT_IF(c.EXAMINATION_OUTCOME ILIKE '%' || f.FIELDS:response:outcome::VARCHAR || '%'\n             OR f.FIELDS:response:outcome::VARCHAR ILIKE '%' || c.EXAMINATION_OUTCOME || '%') AS OUTCOME_MATCHES\n  FROM AIHOL.ANALYTICS.PS_EXAMINATION_FIELDS f\n  JOIN AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_KEY k USING (FILE_NAME)\n  JOIN AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS c USING (CONSIGNMENT_ID);\n"
+  },
+  {
+   "code": "PS-AI1",
+   "title": "Build a border and revenue assistant",
+   "persona": "AI Builder",
+   "minutes": 35,
+   "prerequisites": "PS-DA1 (the semantic view `ANALYTICS.PS_BORDER_REVENUE_SV`), or Fast-forward `ps_border_sv`",
+   "optional": "",
+   "question": "Can an officer ask about duty and ports, or profile one company across agencies, without waiting for the analysts?",
+   "build": [
+    "Function `AGENTS.PS_COMPANY_PROFILE`: one company with its freight record and the number of cases each agency holds",
+    "Agent `AGENTS.PS_BORDER_ASSISTANT`: duty-gap questions through `PS_BORDER_REVENUE_SV`, single companies through the profile"
+   ],
+   "steps": [
+    {
+     "title": "Start from the border revenue semantic view",
+     "body": "If you did PS-DA1, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Border revenue semantic view**, then **Run**.\n**Tip:** Fast-forward builds PS-DA1's semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent a company profile",
+     "body": "",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.PS_COMPANY_PROFILE(COMPANY_REF VARCHAR) returning VARIANT (name the argument COMPANY_REF, so it doesn't clash with a column name): one company from AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS matched by ORG_ID or by exact name (ignore case), with its type, INCORPORATED_ON and DISSOLVED_ON, its consignment count and the percentage by which scanned weight exceeds declared weight on scanned loads (from PS_CONSIGNMENTS), its non-compliant examinations, and the number of cases each AGENCY holds on it (from PS_CASES), plus the note 'Indicators only: an officer decides any action.' When there is no such company return an error object. Don't list people. Test it on Greystone Trading Ltd. Don't use correlated subqueries inside the function: join pre-aggregated results instead.",
+     "sql": "",
+     "expect": "a JSON object for ORG0013, Greystone Trading Ltd: 354 consignments, scanned weight about 48.9% over declared, 71 non-compliant examinations and one case each at Border Force and HMRC",
+     "checkId": "ps_ai1_profile",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the border and revenue assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.PS_BORDER_ASSISTANT with two tools: BorderRevenue, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV, and CompanyProfile, the function AIHOL.AGENTS.PS_COMPANY_PROFILE (input company_ref), both on warehouse AIHOL_WH. Instructions: answer briefly for border and revenue officers, give money in pounds and name the port, commodity, company or month, describe findings as indicators for an officer to review and never as proof of wrongdoing, use BorderRevenue for duty and weight questions and CompanyProfile when given one company or an ID starting ORG.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "ps_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which port has the largest estimated duty gap, and what is it?\"\n2. Ask: \"Give me the profile for Greystone Trading Ltd.\"\n**Important:** the agent answers from the semantic view's definitions, so its figures match PS-DA1. It recommends, the officer decides.",
+     "where": "**AI & ML** > **Agents** > **PS_BORDER_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "Calderford Ferry Terminal at about £25.5m, then Greystone's freight record and the cases each agency holds, described as indicators for an officer",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "AI Builder",
+   "sqlPath": "industries/ps/modules/ps-ai1_border_assistant/ps-ai1.sql",
+   "sql": "-- PS-AI1 answer key: a border and revenue assistant. Needs PS-DA1's semantic view (or Fast-forward ps_border_sv).\n-- 1. A tool that profiles one company across agencies (called with a literal ID by the agent)\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.PS_COMPANY_PROFILE(COMPANY_REF VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one company with its freight record and the case records each agency holds (synthetic data)'\nAS\n$$\n    WITH o AS (\n        SELECT * FROM AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS\n         WHERE ORG_ID = UPPER(COMPANY_REF) OR ORG_NAME ILIKE COMPANY_REF\n         ORDER BY ORG_ID LIMIT 1),\n    f AS (\n        SELECT COUNT(*) AS CONSIGNMENTS,\n               ROUND(100 * SUM(IFF(c.WAS_SCANNED, c.SCANNED_WEIGHT_KG - c.DECLARED_WEIGHT_KG, 0))\n                     / NULLIF(SUM(IFF(c.WAS_SCANNED, c.DECLARED_WEIGHT_KG, 0)), 0), 1) AS GAP_PCT,\n               COUNT_IF(c.FOUND_NON_COMPLIANT) AS NON_COMPLIANT\n          FROM AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS c JOIN o ON o.ORG_ID = c.IMPORTER_ORG_ID),\n    k AS (\n        SELECT OBJECT_AGG(AGENCY, N::VARIANT) AS BY_AGENCY\n          FROM (SELECT s.AGENCY, COUNT(*) AS N FROM AIHOL.PUBLIC_SECTOR.PS_CASES s JOIN o ON o.ORG_ID = s.SUBJECT_ID GROUP BY s.AGENCY))\n    SELECT COALESCE(\n        (SELECT OBJECT_CONSTRUCT('org_id', o.ORG_ID, 'name', o.ORG_NAME, 'type', o.ORG_TYPE,\n                'incorporated_on', o.INCORPORATED_ON, 'dissolved_on', o.DISSOLVED_ON,\n                'consignments', f.CONSIGNMENTS, 'scanned_weight_gap_pct', f.GAP_PCT,\n                'examinations_non_compliant', f.NON_COMPLIANT, 'cases_by_agency', k.BY_AGENCY,\n                'note', 'Indicators only: an officer decides any action.')\n           FROM o CROSS JOIN f CROSS JOIN k),\n        OBJECT_CONSTRUCT('error', 'No company with ID or name ' || COMPANY_REF))::VARIANT\n$$;\n\nSELECT AIHOL.AGENTS.PS_COMPANY_PROFILE('Greystone Trading Ltd') AS PROFILE;\n\n-- 2. The agent: duty-gap questions through the semantic view, single companies through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.PS_BORDER_ASSISTANT\n  COMMENT = 'Agentic HOL - UK public sector border and revenue assistant (PS-AI1). Synthetic data.'\n  PROFILE = '{\"display_name\": \"Border and Revenue Assistant\", \"color\": \"blue\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You support officers and analysts in a joint border and revenue taskforce. Be brief and factual, give money in\n      pounds and say which port, commodity, company or month a figure is for. Describe findings as indicators for an\n      officer to review, never as proof of wrongdoing: AI recommends, the officer decides. All data is synthetic.\n    orchestration: >\n      For consignments, duty, duty gap, scanned or declared weight, by port, commodity, origin, importer or month, use\n      BorderRevenue. When the user names one company or gives an ID starting ORG, call CompanyProfile.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: BorderRevenue\n        description: Freight consignments, declared and illustrative duty, estimated duty gap and declared against scanned weight by port, commodity, origin region, importer and month.\n    - tool_spec:\n        type: generic\n        name: CompanyProfile\n        description: Returns one company by ID (ORG followed by digits) or exact name, with its freight record and the number of case records each agency holds.\n        input_schema:\n          type: object\n          properties:\n            company_ref:\n              type: string\n              description: The company ID, e.g. ORG0013, or its exact name\n          required: [company_ref]\n  tool_resources:\n    BorderRevenue:\n      semantic_view: AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    CompanyProfile:\n      type: function\n      identifier: AIHOL.AGENTS.PS_COMPANY_PROFILE\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "PS-GOV1",
+   "title": "Share case records on a need-to-know basis",
+   "persona": "Governance",
+   "minutes": 30,
+   "prerequisites": "PS-C0",
+   "optional": "",
+   "question": "Can the taskforce work from one case register while a Trading Standards officer sees only Trading Standards cases, and names stay hidden on sensitive records? Case records are personal data, and some are marked OFFICIAL-SENSITIVE. Sharing them is lawful only for a defined purpose, and access should follow need to know, not whoever can reach the table.",
+   "build": [
+    "Table `GOVERNANCE.PS_CASE_REGISTER`: your governed copy of the case records with subject names and dates of birth",
+    "Table `GOVERNANCE.PS_AGENCY_ACCESS` and row access policy `GOVERNANCE.PS_NEED_TO_KNOW`: each role sees its agencies' cases",
+    "Masking policies `GOVERNANCE.PS_MASK_SUBJECT` and `GOVERNANCE.PS_MASK_DOB`"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.PS_CASE_REGISTER from AIHOL.PUBLIC_SECTOR.PS_CASES: CASE_ID, AGENCY, CASE_TYPE, SUBJECT_TYPE, SUBJECT_ID, SUBJECT_NAME (the person's FIRST_NAME and LAST_NAME from PS_PERSONS, or the company's ORG_NAME from PS_ORGANISATIONS), SUBJECT_DOB (people only), OPENED_ON, STATUS, PRIORITY and SENSITIVITY. Then tell me which columns identify a person.",
+     "sql": "",
+     "expect": "3,630 rows (Border Force 922, HMRC 910, Police 870, Trading Standards 928); SUBJECT_NAME, SUBJECT_DOB and SUBJECT_ID identify a person",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give each agency its own cases",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.PS_AGENCY_ACCESS (ROLE_NAME, AGENCY) with two rows: AIHOL_PARTICIPANT with agency ALL, and AIHOL_RESTRICTED with agency Trading Standards. Create the row access policy AIHOL.GOVERNANCE.PS_NEED_TO_KNOW on a VARCHAR agency that lets AIHOL_ADMIN see every row, and any other role the rows whose agency is mapped to a role in its session, or where the mapping says ALL. Add it to PS_CASE_REGISTER on AGENCY.",
+     "sql": "",
+     "expect": "two rows in the access table and the policy attached",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask names and dates of birth",
+     "body": "",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.PS_MASK_SUBJECT with a VARCHAR value and the SENSITIVITY column: AIHOL_ADMIN and AIHOL_PARTICIPANT see the value, anyone else sees it only when SENSITIVITY is OFFICIAL, otherwise '*** need to know ***'. Apply it to SUBJECT_NAME using SENSITIVITY. Create AIHOL.GOVERNANCE.PS_MASK_DOB for DATE values that shows the full date to AIHOL_ADMIN and AIHOL_PARTICIPANT and 1 January of the birth year to anyone else, and apply it to SUBJECT_DOB.",
+     "sql": "",
+     "expect": "two masking policies created and set on the register",
+     "checkId": "ps_gov1_policies",
+     "pasteInto": ""
+    },
+    {
+     "title": "View as a Trading Standards officer",
+     "body": "**Important:** the policies travel with the table. Analyst, agents and dashboards built on it inherit them. Adding an agency is one row in PS_AGENCY_ACCESS, not a new policy. Use `USE SECONDARY ROLES NONE` so you see exactly what the restricted role sees.",
+     "where": "**Worksheets** or the Cortex Code session, as the restricted role",
+     "prompt": "Run USE SECONDARY ROLES NONE, then USE ROLE AIHOL_RESTRICTED, and show cases by agency from AIHOL.GOVERNANCE.PS_CASE_REGISTER with how many SUBJECT_NAME values read '*** need to know ***'. Then show 5 OFFICIAL-SENSITIVE cases with CASE_ID, CASE_TYPE, SUBJECT_NAME, SUBJECT_DOB and SENSITIVITY.",
+     "sql": "",
+     "expect": "only Trading Standards, 928 cases with 202 names masked. The sensitive cases show masked names and dates of birth as 1 January of the birth year",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "Governance",
+   "sqlPath": "industries/ps/modules/ps-gov1_need_to_know/ps-gov1.sql",
+   "sql": "-- PS-GOV1 answer key: need to know. A governed case register where each agency sees its own cases,\n-- subject names and dates of birth are masked outside the taskforce, and the policies travel with the table.\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.PS_CASE_REGISTER AS\nSELECT c.CASE_ID, c.AGENCY, c.CASE_TYPE, c.SUBJECT_TYPE, c.SUBJECT_ID,\n       COALESCE(p.FIRST_NAME || ' ' || p.LAST_NAME, o.ORG_NAME) AS SUBJECT_NAME,\n       p.DATE_OF_BIRTH AS SUBJECT_DOB,\n       c.OPENED_ON, c.STATUS, c.PRIORITY, c.SENSITIVITY\n  FROM AIHOL.PUBLIC_SECTOR.PS_CASES c\n  LEFT JOIN AIHOL.PUBLIC_SECTOR.PS_PERSONS p ON p.PERSON_ID = c.SUBJECT_ID\n  LEFT JOIN AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS o ON o.ORG_ID = c.SUBJECT_ID;\n\n-- who may see which agency's cases: the taskforce sees all, the restricted role is a Trading Standards officer\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.PS_AGENCY_ACCESS (ROLE_NAME VARCHAR, AGENCY VARCHAR) AS\nSELECT * FROM VALUES ('AIHOL_PARTICIPANT', 'ALL'), ('AIHOL_RESTRICTED', 'Trading Standards');\n\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.PS_NEED_TO_KNOW AS (case_agency VARCHAR) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN')\n    OR EXISTS (SELECT 1 FROM AIHOL.GOVERNANCE.PS_AGENCY_ACCESS a\n                WHERE IS_ROLE_IN_SESSION(a.ROLE_NAME) AND a.AGENCY IN (case_agency, 'ALL'));\nALTER TABLE AIHOL.GOVERNANCE.PS_CASE_REGISTER ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.PS_NEED_TO_KNOW ON (AGENCY);\n\n-- names: full for the taskforce; for anyone else, only on cases that are not OFFICIAL-SENSITIVE\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.PS_MASK_SUBJECT AS (val VARCHAR, sensitivity VARCHAR) RETURNS VARCHAR ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR IS_ROLE_IN_SESSION('AIHOL_PARTICIPANT') THEN val\n         WHEN sensitivity = 'OFFICIAL' THEN val\n         ELSE '*** need to know ***' END;\nALTER TABLE AIHOL.GOVERNANCE.PS_CASE_REGISTER MODIFY COLUMN SUBJECT_NAME\n    SET MASKING POLICY AIHOL.GOVERNANCE.PS_MASK_SUBJECT USING (SUBJECT_NAME, SENSITIVITY);\n\n-- dates of birth: the year only outside the taskforce\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.PS_MASK_DOB AS (val DATE) RETURNS DATE ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR IS_ROLE_IN_SESSION('AIHOL_PARTICIPANT') THEN val\n         ELSE DATE_FROM_PARTS(YEAR(val), 1, 1) END;\nALTER TABLE AIHOL.GOVERNANCE.PS_CASE_REGISTER MODIFY COLUMN SUBJECT_DOB SET MASKING POLICY AIHOL.GOVERNANCE.PS_MASK_DOB;\n\nSELECT AGENCY, COUNT(*) AS CASES FROM AIHOL.GOVERNANCE.PS_CASE_REGISTER GROUP BY 1 ORDER BY 1;\n\n-- View as: a Trading Standards officer\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT AGENCY, COUNT(*) AS CASES, COUNT_IF(SUBJECT_NAME = '*** need to know ***') AS NAMES_MASKED\n  FROM AIHOL.GOVERNANCE.PS_CASE_REGISTER GROUP BY 1;\nSELECT CASE_ID, CASE_TYPE, SUBJECT_NAME, SUBJECT_DOB, SENSITIVITY\n  FROM AIHOL.GOVERNANCE.PS_CASE_REGISTER ORDER BY SENSITIVITY DESC, CASE_ID LIMIT 5;\n"
+  },
+  {
+   "code": "PS-DG1",
+   "title": "Protect the most vulnerable flood communities first",
+   "persona": "Local Resilience (Data for Good)",
+   "minutes": 30,
+   "prerequisites": "PS-C0",
+   "optional": "",
+   "question": "Which neighbourhoods face high flood risk with no defences, many vulnerable residents and no community flood plan, and where should the forum act first? Risk alone sends help to the wealthiest riverside streets. Combining risk with who can least cope puts people first.",
+   "build": [
+    "Table `ANALYTICS.PS_FLOOD_PRIORITY`: high and medium risk neighbourhoods with a priority score and a planning-gap flag",
+    "A ranked list, a council summary and a briefing written by AI"
+   ],
+   "steps": [
+    {
+     "title": "Build the priority list",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.PS_FLOOD_PRIORITY from AIHOL.PUBLIC_SECTOR.PS_FLOOD_AREAS for neighbourhoods whose RISK_BAND is High or Medium. Keep AREA_ID, AREA_NAME, LOCAL_AUTHORITY, FLOOD_SOURCE, RISK_BAND, DEFENDED, HAS_COMMUNITY_FLOOD_PLAN, PROPERTIES_AT_RISK, POPULATION and VULNERABILITY_INDEX. Add PRIORITY_SCORE as PROPERTIES_AT_RISK times VULNERABILITY_INDEX divided by 100, rounded, and PLANNING_GAP as true where RISK_BAND is High, the area is not defended, has no community flood plan and VULNERABILITY_INDEX is at least 60. Then count the areas and the planning gaps.",
+     "sql": "",
+     "expect": "482 areas and 106 planning gaps",
+     "checkId": "ps_dg1_priority",
+     "pasteInto": ""
+    },
+    {
+     "title": "List the first ten to act on",
+     "body": "",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.PS_FLOOD_PRIORITY, show the 10 planning-gap neighbourhoods with the highest PRIORITY_SCORE: area, council, properties at risk, vulnerability index and score.",
+     "sql": "",
+     "expect": "all ten in Marshby District Council and Fenwick Vale Council, led by West Brookside 766 (1,464 properties at risk, vulnerability 99)",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See where the gaps are",
+     "body": "",
+     "where": "",
+     "prompt": "Show planning gaps, properties at risk in those gaps and residents in those gaps for each LOCAL_AUTHORITY in AIHOL.ANALYTICS.PS_FLOOD_PRIORITY, most gaps first.",
+     "sql": "",
+     "expect": "Fenwick Vale Council with 57 gaps (about 34,000 properties and 181,000 residents) and Marshby District Council with 41 (about 25,800 properties and 132,000 residents). Every other council has three gaps or fewer",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check that older housing carries more risk",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.PUBLIC_SECTOR.PS_FLOOD_AREAS, compare the percentage of properties at risk (PROPERTIES_AT_RISK over PROPERTIES_TOTAL) for neighbourhoods with PRE_1960_PCT of 40 or more against the rest.",
+     "sql": "",
+     "expect": "about 17.2% of properties at risk where housing is mostly pre-1960, against about 11.1% elsewhere",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Brief the forum",
+     "body": "**Important:** the neighbourhoods and councils are invented. The index is a way to order a list for people to review, not an assessment of any real community.",
+     "where": "",
+     "prompt": "For the council with the most planning gaps in AIHOL.ANALYTICS.PS_FLOOD_PRIORITY, use AI_COMPLETE with model claude-sonnet-4-5 to write a five-sentence briefing in UK English for the local resilience forum on flood preparedness, using only the counts of planning gaps, properties at risk and residents from the table, and recommending practical next steps such as flood wardens, priority registers and warnings sign-up without inventing other numbers.",
+     "sql": "",
+     "expect": "a short briefing for Fenwick Vale Council that quotes 57 gaps, about 34,000 properties and about 181,000 residents",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "ps",
+   "track": "Local Resilience",
+   "sqlPath": "industries/ps/modules/ps-dg1_flood_resilience/ps-dg1.sql",
+   "sql": "-- PS-DG1 answer key: protect the most vulnerable flood communities first (Data for Good)\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.PS_FLOOD_PRIORITY AS\nSELECT f.AREA_ID, f.AREA_NAME, f.LOCAL_AUTHORITY, f.FLOOD_SOURCE, f.RISK_BAND, f.DEFENDED, f.HAS_COMMUNITY_FLOOD_PLAN,\n       f.PROPERTIES_AT_RISK, f.POPULATION, f.VULNERABILITY_INDEX,\n       SUM(w.WARNINGS_ISSUED) AS WARNINGS_LAST_12M,\n       ROUND(f.PROPERTIES_AT_RISK * f.VULNERABILITY_INDEX / 100) AS PRIORITY_SCORE,\n       f.RISK_BAND = 'High' AND NOT f.DEFENDED AND NOT f.HAS_COMMUNITY_FLOOD_PLAN AND f.VULNERABILITY_INDEX >= 60 AS PLANNING_GAP\n  FROM AIHOL.PUBLIC_SECTOR.PS_FLOOD_AREAS f\n  JOIN AIHOL.PUBLIC_SECTOR.PS_FLOOD_WARNINGS w ON w.AREA_ID = f.AREA_ID AND w.MONTH_START >= '2025-12-01'\n WHERE f.RISK_BAND IN ('High', 'Medium')\n GROUP BY ALL;\n\nSELECT COUNT(*) AS AREAS, COUNT_IF(PLANNING_GAP) AS PLANNING_GAPS FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY;\n\n-- the 10 neighbourhoods to act on first\nSELECT AREA_NAME, LOCAL_AUTHORITY, PROPERTIES_AT_RISK, VULNERABILITY_INDEX, WARNINGS_LAST_12M, PRIORITY_SCORE\n  FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY WHERE PLANNING_GAP ORDER BY PRIORITY_SCORE DESC LIMIT 10;\n\n-- where the gaps are, by council\nSELECT LOCAL_AUTHORITY, COUNT_IF(PLANNING_GAP) AS PLANNING_GAPS, SUM(IFF(PLANNING_GAP, PROPERTIES_AT_RISK, 0)) AS PROPERTIES_IN_GAPS,\n       SUM(IFF(PLANNING_GAP, POPULATION, 0)) AS PEOPLE_IN_GAPS\n  FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY GROUP BY 1 ORDER BY 2 DESC;\n\n-- older housing carries more risk\nSELECT IFF(PRE_1960_PCT >= 40, 'Mostly pre-1960', 'Mostly newer') AS HOUSING,\n       ROUND(100 * SUM(PROPERTIES_AT_RISK) / SUM(PROPERTIES_TOTAL), 1) AS PCT_PROPERTIES_AT_RISK\n  FROM AIHOL.PUBLIC_SECTOR.PS_FLOOD_AREAS GROUP BY 1;\n\n-- a briefing for the council with the most gaps\nSELECT AI_COMPLETE('claude-sonnet-4-5',\n       'Write a five-sentence briefing in UK English for the local resilience forum about flood preparedness in ' || LOCAL_AUTHORITY\n       || '. Facts: ' || COUNT_IF(PLANNING_GAP) || ' high-risk, undefended neighbourhoods with high vulnerability and no community flood plan, covering '\n       || SUM(IFF(PLANNING_GAP, PROPERTIES_AT_RISK, 0)) || ' properties at risk and about ' || SUM(IFF(PLANNING_GAP, POPULATION, 0))\n       || ' residents. Recommend practical next steps (flood wardens, priority registers, warnings sign-up) without inventing other numbers.') AS BRIEFING\n  FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY\n WHERE LOCAL_AUTHORITY = (SELECT LOCAL_AUTHORITY FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY GROUP BY 1 ORDER BY COUNT_IF(PLANNING_GAP) DESC LIMIT 1)\n GROUP BY LOCAL_AUTHORITY;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "ps border sv",
+   "industry": "ps",
+   "sqlPath": "industries/ps/catchup/ps_border_sv.sql",
+   "sql": "-- =====================================================\n-- UK PUBLIC SECTOR PACK - CATCH-UP SCRIPT\n-- BORDER REVENUE SEMANTIC VIEW (what PS-DA1 builds)\n-- Run by the Fast-forward button when an attendee skipped PS-DA1 and needs PS_BORDER_REVENUE_SV (PS-AI1).\n-- Safe to re-run. Keep in step with modules/ps-da1_duty_gap/ps-da1.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 1, 'Building the border revenue semantic view');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.PS_BORDER_REVENUE_SV\n  TABLES (\n    consignments AS AIHOL.PUBLIC_SECTOR.PS_CONSIGNMENTS PRIMARY KEY (CONSIGNMENT_ID) WITH SYNONYMS = ('loads', 'freight', 'imports') COMMENT = 'One row per freight consignment (synthetic)',\n    ports AS AIHOL.PUBLIC_SECTOR.PS_PORTS PRIMARY KEY (PORT_ID) WITH SYNONYMS = ('ports of entry', 'border points') COMMENT = 'One row per port of entry',\n    importers AS AIHOL.PUBLIC_SECTOR.PS_ORGANISATIONS PRIMARY KEY (ORG_ID) WITH SYNONYMS = ('companies', 'traders') COMMENT = 'One row per company'\n  )\n  RELATIONSHIPS (\n    consignment_port AS consignments (PORT_ID) REFERENCES ports,\n    consignment_importer AS consignments (IMPORTER_ORG_ID) REFERENCES importers\n  )\n  FACTS (\n    consignments.declared_weight_kg AS DECLARED_WEIGHT_KG,\n    consignments.scanned_weight_kg AS SCANNED_WEIGHT_KG,\n    consignments.excess_duty_gbp AS IFF(WAS_SCANNED AND SCANNED_WEIGHT_KG > DECLARED_WEIGHT_KG, (SCANNED_WEIGHT_KG - DECLARED_WEIGHT_KG) * DUTY_RATE_PER_KG, 0)\n      COMMENT = 'Duty on the weight the scanner saw above the declaration (illustrative rates)'\n  )\n  DIMENSIONS (\n    ports.port_name AS PORT_NAME, ports.port_mode AS MODE, ports.port_region AS REGION,\n    consignments.commodity AS COMMODITY, consignments.origin_region AS ORIGIN_REGION,\n    consignments.arrival_month AS DATE_TRUNC('month', ARRIVED_ON),\n    importers.importer_name AS ORG_NAME, importers.importer_id AS ORG_ID\n  )\n  METRICS (\n    consignments.consignment_count AS COUNT(CONSIGNMENT_ID),\n    consignments.scanned_consignments AS SUM(IFF(WAS_SCANNED, 1, 0)),\n    consignments.declared_duty_gbp AS SUM(DUTY_DECLARED_GBP) WITH SYNONYMS = ('duty declared'),\n    consignments.duty_gap_gbp AS SUM(consignments.excess_duty_gbp) WITH SYNONYMS = ('duty gap', 'missing duty', 'revenue at risk'),\n    consignments.weight_gap_pct AS 100 * SUM(IFF(WAS_SCANNED, SCANNED_WEIGHT_KG - DECLARED_WEIGHT_KG, 0)) / NULLIF(SUM(IFF(WAS_SCANNED, DECLARED_WEIGHT_KG, 0)), 0)\n      WITH SYNONYMS = ('declared against scanned', 'under-declaration') COMMENT = 'Scanned weight above declared, as a percentage of declared, scanned loads only'\n  )\n  COMMENT = 'Border revenue: one definition of the duty gap, declared against scanned weight (PS-DA1). Synthetic data.';\n",
+   "id": "ps_border_sv",
+   "label": "Border revenue semantic view",
+   "detail": "PS_BORDER_REVENUE_SV, the semantic view PS-DA1 builds (a few seconds)",
+   "modules": [
+    "PS-DA1"
+   ]
+  }
+ ],
+ "checks": {
+  "PS-DA1": [
+   {
+    "id": "ps_da1_semantic_view",
+    "label": "Semantic view PS_BORDER_REVENUE_SV created",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'PS_BORDER_REVENUE_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'PS_BORDER_REVENUE_SV found', 'PS_BORDER_REVENUE_SV not found') AS DETAIL FROM $1",
+    "hint": "Paste the semantic view prompt; keep the name PS_BORDER_REVENUE_SV in AIHOL.ANALYTICS."
+   },
+   {
+    "id": "ps_da1_semantic_query",
+    "label": "PS_BORDER_REVENUE_SV answers the duty gap by port",
+    "sql": "SELECT COUNT(*) = 8 AND MAX(DUTY_GAP_GBP) > 10000000 AS OK, COUNT(*) || ' ports returned' AS DETAIL FROM SEMANTIC_VIEW(\n        AIHOL.ANALYTICS.PS_BORDER_REVENUE_SV DIMENSIONS ports.port_name METRICS consignments.duty_gap_gbp)",
+    "hint": "Keep the logical names from the prompt: table ports with dimension port_name, table consignments with metric duty_gap_gbp."
+   }
+  ],
+  "PS-INV1": [
+   {
+    "id": "ps_inv1_search",
+    "label": "Cortex Search service PS_INTEL_SEARCH created",
+    "sql": "SHOW CORTEX SEARCH SERVICES LIKE 'PS_INTEL_SEARCH' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'PS_INTEL_SEARCH found', 'PS_INTEL_SEARCH not found') AS DETAIL FROM $1",
+    "hint": "Paste the search prompt; name the service AIHOL.ANALYTICS.PS_INTEL_SEARCH."
+   },
+   {
+    "id": "ps_inv1_network",
+    "label": "The network around the van is in PS_NETWORK_ENTITIES",
+    "sql": "SELECT COUNT(DISTINCT IFF(k.NETWORK = 'KESTREL', n.ENTITY_ID, NULL)) >= 20 AND COUNT_IF(k.NETWORK = 'DECOY') = 0 AS OK,\n        COUNT(*) || ' entities, ' || COUNT(DISTINCT IFF(k.NETWORK = 'KESTREL', n.ENTITY_ID, NULL)) || ' in the planted network' AS DETAIL\n        FROM AIHOL.ANALYTICS.PS_NETWORK_ENTITIES n LEFT JOIN AIHOL.PUBLIC_SECTOR.PS_NETWORK_KEY k ON k.ENTITY_ID = n.ENTITY_ID",
+    "hint": "Start the walk at the vehicle with registration SYN 0827, follow links both ways up to 6 hops and ignore 'Lives at' links."
+   }
+  ],
+  "PS-FO1": [
+   {
+    "id": "ps_fo1_features",
+    "label": "Consignment features built, with examination outcomes",
+    "sql": "SELECT COUNT(*) >= 190000 AND COUNT_IF(FOUND_NON_COMPLIANT) > 0 AS OK, COUNT(*) || ' consignments, ' || COUNT_IF(FOUND_NON_COMPLIANT) || ' non-compliant' AS DETAIL\n        FROM AIHOL.ML.PS_CONSIGNMENT_FEATURES",
+    "hint": "Paste the features prompt: one row per consignment with IMPORTER_AGE_DAYS and VALUE_PER_KG."
+   },
+   {
+    "id": "ps_fo1_scored",
+    "label": "November's unexamined loads scored, decisions left empty",
+    "sql": "SELECT COUNT(*) >= 10000 AND COUNT(RISK_SCORE) = COUNT(*) AND COUNT(OFFICER_DECISION) = 0 AS OK,\n        COUNT(*) || ' loads scored, ' || COUNT(OFFICER_DECISION) || ' decisions recorded' AS DETAIL FROM AIHOL.ML.PS_CONSIGNMENT_RISK",
+    "hint": "Train PS_RISK_MODEL on examined loads before 1 November 2026, then paste the scoring prompt. Leave OFFICER_DECISION empty."
+   },
+   {
+    "id": "ps_fo1_records",
+    "label": "Examination records read into PS_EXAMINATION_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' rows' AS DETAIL FROM AIHOL.ANALYTICS.PS_EXAMINATION_FIELDS",
+    "hint": "Paste the records prompt: one row per PDF on @AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS."
+   }
+  ],
+  "PS-AI1": [
+   {
+    "id": "ps_ai1_profile",
+    "label": "Function PS_COMPANY_PROFILE created",
+    "sql": "SHOW USER FUNCTIONS LIKE 'PS_COMPANY_PROFILE' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'PS_COMPANY_PROFILE found', 'PS_COMPANY_PROFILE not found') AS DETAIL FROM $1",
+    "hint": "Paste the profile prompt; name the function AIHOL.AGENTS.PS_COMPANY_PROFILE."
+   },
+   {
+    "id": "ps_ai1_agent",
+    "label": "Agent PS_BORDER_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'PS_BORDER_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'PS_BORDER_ASSISTANT found', 'PS_BORDER_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish PS-DA1 (the semantic view) or press Fast-forward, then paste the agent prompt."
+   }
+  ],
+  "PS-GOV1": [
+   {
+    "id": "ps_gov1_policies",
+    "label": "Row access and masking protect PS_CASE_REGISTER",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 2 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n        COUNT_IF(POLICY_KIND = 'MASKING_POLICY') || ' masked columns; ' || COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n        FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.PS_CASE_REGISTER', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the row access prompt (by agency) and the masking prompt (SUBJECT_NAME and SUBJECT_DOB)."
+   }
+  ],
+  "PS-DG1": [
+   {
+    "id": "ps_dg1_priority",
+    "label": "Flood priority list built with planning gaps flagged",
+    "sql": "SELECT COUNT(*) >= 400 AND COUNT_IF(PLANNING_GAP) BETWEEN 50 AND 200 AS OK,\n        COUNT(*) || ' areas, ' || COUNT_IF(PLANNING_GAP) || ' planning gaps' AS DETAIL FROM AIHOL.ANALYTICS.PS_FLOOD_PRIORITY",
+    "hint": "Paste the priority prompt: High and Medium risk areas, with PLANNING_GAP for high risk, undefended, no plan and vulnerability of 60 or more."
+   }
+  ]
+ },
+ "prereqs": {
+  "PS-AI1": [
+   {
+    "id": "ps_ai1_needs_sv",
+    "label": "PS-DA1's semantic view PS_BORDER_REVENUE_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'PS_BORDER_REVENUE_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'PS_BORDER_REVENUE_SV found', 'PS_BORDER_REVENUE_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish PS-DA1 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "ps-close-duty-gap",
+   "title": "Close the duty gap at the border",
+   "business": "Border and revenue",
+   "question": "How much duty is being lost to under-declared loads, where, and which individual loads should an officer examine first?",
+   "outcome": "One shared duty-gap definition by port, commodity and importer, and a ranked list of unexamined loads with the decision left to the officer.",
+   "roles": [
+    "Data Analyst",
+    "Frontline Officer"
+   ],
+   "steps": [
+    {
+     "code": "PS-C0",
+     "why": "See freight, companies and case records by agency."
+    },
+    {
+     "code": "PS-DA1",
+     "why": "Define the duty gap once in a semantic view."
+    },
+    {
+     "code": "PS-FO1",
+     "why": "Train a risk model on past examinations and rank November's loads."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "duty-by-port"
+   },
+   "industry": "ps"
+  },
+  {
+   "id": "ps-border-revenue-answers",
+   "title": "Answers on duty and ports for officers",
+   "business": "Border and revenue",
+   "question": "Can an officer ask about duty and ports, or profile one company across agencies, without raising a request to the analysts?",
+   "outcome": "A border and revenue assistant that answers from the shared definition and profiles single companies as indicators for review.",
+   "roles": [
+    "Data Analyst",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "PS-DA1",
+     "why": "Define the duty gap once in a semantic view."
+    },
+    {
+     "code": "PS-AI1",
+     "why": "Build the assistant on the semantic view and a company profile."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "ps"
+  },
+  {
+   "id": "ps-hidden-network",
+   "title": "Follow a van to the network behind it",
+   "business": "Every agency",
+   "question": "Which people, companies, handsets and addresses connect to a vehicle seen near the coast at night, across agencies that each hold a piece?",
+   "outcome": "Notes found by meaning, a six-hop network around the van, and the travel applications and agency cases that touch it.",
+   "roles": [
+    "Investigator"
+   ],
+   "steps": [
+    {
+     "code": "PS-C0",
+     "why": "See who holds which case records."
+    },
+    {
+     "code": "PS-INV1",
+     "why": "Search the notes, follow shared handsets and vehicles, and check the cases."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "ps"
+  },
+  {
+   "id": "ps-need-to-know",
+   "title": "Share one case register on a need-to-know basis",
+   "business": "Every agency",
+   "question": "Can agencies work from one case register while each sees only the cases and names it needs to?",
+   "outcome": "A governed case register with row access by agency and masked names and dates of birth on sensitive records.",
+   "roles": [
+    "Governance"
+   ],
+   "steps": [
+    {
+     "code": "PS-C0",
+     "why": "See who holds which case records."
+    },
+    {
+     "code": "PS-GOV1",
+     "why": "Apply row access by agency and masking, then view as a Trading Standards officer."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "ps"
+  },
+  {
+   "id": "ps-flood-priority",
+   "title": "Protect the most vulnerable flood communities first",
+   "business": "Local government",
+   "question": "Which neighbourhoods face high flood risk with no defences, many vulnerable residents and no community flood plan?",
+   "outcome": "A priority list that combines risk and vulnerability, the councils with the most planning gaps, and a forum briefing written by AI.",
+   "roles": [
+    "Local Resilience"
+   ],
+   "steps": [
+    {
+     "code": "PS-C0",
+     "why": "See the flood areas and monthly warnings."
+    },
+    {
+     "code": "PS-DG1",
+     "why": "Rank neighbourhoods, find the planning gaps and brief the forum."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "flood-gaps"
+   },
+   "industry": "ps"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Freight and companies",
+      "detail": "200,000 consignments, 400 companies, 8 ports",
+      "modules": [
+       "PS-C0",
+       "PS-DA1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Agencies and links",
+      "detail": "case records, travel applications and the links between people, handsets, vehicles and addresses",
+      "modules": [
+       "PS-INV1",
+       "PS-GOV1"
+      ]
+     },
+     {
+      "name": "Notes and records",
+      "detail": "AI-written officer notes, examination record PDFs",
+      "modules": [
+       "PS-INV1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Flood areas",
+      "detail": "1,200 neighbourhoods and monthly flood warnings",
+      "modules": [
+       "PS-DG1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "Search and AI SQL on text and documents",
+    "items": [
+     {
+      "name": "Intelligence search",
+      "detail": "find notes by meaning, not keyword",
+      "modules": [
+       "PS-INV1"
+      ]
+     },
+     {
+      "name": "Record extraction",
+      "detail": "weights and outcomes read from PDFs",
+      "modules": [
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Network walk",
+      "detail": "everything within six hops of one van",
+      "modules": [
+       "PS-INV1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition, one ranked list",
+    "items": [
+     {
+      "name": "Semantic view",
+      "detail": "duty gap by port, commodity and importer",
+      "modules": [
+       "PS-DA1"
+      ]
+     },
+     {
+      "name": "Freight risk score",
+      "detail": "ranks unexamined loads for an officer",
+      "modules": [
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Flood priority",
+      "detail": "risk times vulnerability, with planning gaps flagged",
+      "modules": [
+       "PS-DG1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for officers and analysts",
+    "items": [
+     {
+      "name": "Border and revenue assistant",
+      "detail": "duty-gap questions and single company profiles",
+      "modules": [
+       "PS-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Need to know by agency",
+   "icon": "ShieldCheck",
+   "detail": "each agency sees its own cases, names and dates of birth masked on sensitive records, AI recommends and the officer decides",
+   "modules": [
+    "PS-GOV1"
+   ]
+  },
+  "intro": "Invented ports, companies, travel applications, case records and flood neighbourhoods are generated in the account at install, then every persona works from one governed copy: analysts, investigators, frontline officers, AI builders, governance leads and local resilience planners.",
+  "points": [
+   {
+    "title": "One definition of the duty gap",
+    "body": "Declared against scanned weight, by port, commodity and importer, is defined once in a semantic view and reused by Analyst, agents and dashboards, so finance and the border agree on the number."
+   },
+   {
+    "title": "The picture is split across agencies",
+    "body": "HMRC, Border Force, Trading Standards and the police each hold a slice. Following handsets, vehicles and addresses across the shared links shows a network no single record reveals."
+   },
+   {
+    "title": "AI recommends, the officer decides",
+    "body": "A risk score ranks the loads worth a second look. The decision column stays empty until an officer fills it, and the score is never a finding of wrongdoing."
+   },
+   {
+    "title": "Notes and records are just more data",
+    "body": "Officer notes are searched by meaning and examination PDFs are read with AI SQL, next to the tables, not exported to another tool."
+   },
+   {
+    "title": "Need to know travels with the data",
+    "body": "Each agency sees its own cases and subject names are masked on sensitive records, through policies attached to the table so every tool built on it inherits them."
+   },
+   {
+    "title": "The same platform serves communities",
+    "body": "The Data for Good flood module ranks neighbourhoods by risk, vulnerability and missing plans, so a council can act on the places that need it first."
+   }
+  ]
+ },
+ "pathways": {
+  "Data Analyst": {
+   "blurb": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English.",
+   "modules": [
+    "PS-C0",
+    "PS-DA1"
+   ]
+  },
+  "Investigator": {
+   "blurb": "Search officer notes by meaning, then follow shared handsets and vehicles across agencies to the network behind a van sighting.",
+   "modules": [
+    "PS-C0",
+    "PS-INV1"
+   ]
+  },
+  "Frontline Officer": {
+   "blurb": "Rank the loads most worth examining, read examination records with AI, and keep the decision with the officer.",
+   "modules": [
+    "PS-C0",
+    "PS-FO1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a border and revenue assistant that answers duty-gap questions and profiles one company across agencies.",
+   "modules": [
+    "PS-C0",
+    "PS-DA1",
+    "PS-AI1"
+   ]
+  },
+  "Governance": {
+   "blurb": "Share case records across the taskforce while each agency sees only what it needs to know, and names are masked on sensitive cases.",
+   "modules": [
+    "PS-C0",
+    "PS-GOV1"
+   ]
+  },
+  "Local Resilience": {
+   "blurb": "Find the flood-prone, highly vulnerable neighbourhoods with no defences and no community plan, and brief the forum.",
+   "modules": [
+    "PS-C0",
+    "PS-DG1"
+   ]
+  }
+ }
+}
